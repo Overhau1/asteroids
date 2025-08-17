@@ -8,6 +8,9 @@ def main():
     print("Starting Asteroids!")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
     clock = pygame.time.Clock()
     dt = 0
     ship = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
@@ -18,7 +21,9 @@ def main():
         
         
         screen.fill("black")
-        ship.draw(screen)
+        for draws in drawable:
+            draws.draw(screen)
+        updatable.update(dt)
     
         pygame.display.flip()
         #clock.tick(60)
